@@ -1,4 +1,4 @@
-﻿namespace AtlasFlow
+﻿namespace AtlasFlow.Views
 {
     public partial class MainPage : ContentPage
     {
