@@ -1,47 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="WorldExplorer.Views.MainPage"
-             Title="World Explorer">
+             x:Class="AtlasFlow.Views.MainPage"
+             Title="AtlasFlow">
 
-    <Grid x:Name="RootGrid">
-        <!-- Switches layout automatically between narrow (Android) and wide (Windows) screens -->
-        <VisualStateManager.VisualStateGroups>
-            <VisualStateGroup x:Name="ScreenSizeStates">
-
-                <!-- Narrow screen layout (Android / small window) -->
-                <VisualState x:Name="NarrowState">
-                    <VisualState.StateTriggers>
-                        <AdaptiveTrigger MinWindowWidth="0" />
-                    </VisualState.StateTriggers>
-                    <VisualState.Setters>
-                        <Setter TargetName="RootGrid" Property="Grid.ColumnDefinitions" Value="*" />
-                        <Setter TargetName="RootGrid" Property="Grid.RowDefinitions" Value="*,Auto" />
-                        <Setter TargetName="SidePanel" Property="Grid.Row" Value="1" />
-                        <Setter TargetName="SidePanel" Property="Grid.Column" Value="0" />
-                        <Setter TargetName="SidePanel" Property="MaximumHeightRequest" Value="300" />
-                    </VisualState.Setters>
-                </VisualState>
-
-                <!-- Wide screen layout (Windows / large window) -->
-                <VisualState x:Name="WideState">
-                    <VisualState.StateTriggers>
-                        <AdaptiveTrigger MinWindowWidth="800" />
-                    </VisualState.StateTriggers>
-                    <VisualState.Setters>
-                        <Setter TargetName="RootGrid" Property="Grid.ColumnDefinitions" Value="2*,1*" />
-                        <Setter TargetName="RootGrid" Property="Grid.RowDefinitions" Value="*" />
-                        <Setter TargetName="SidePanel" Property="Grid.Row" Value="0" />
-                        <Setter TargetName="SidePanel" Property="Grid.Column" Value="1" />
-                        <Setter TargetName="SidePanel" Property="MaximumHeightRequest" Value="4000" />
-                    </VisualState.Setters>
-                </VisualState>
-
-            </VisualStateGroup>
-        </VisualStateManager.VisualStateGroups>
+    <Grid x:Name="RootGrid"
+          ColumnDefinitions="2*,1*"
+          RowDefinitions="*">
 
         <!-- Interactive Map Area -->
-        <Grid Grid.Row="0" Grid.Column="0">
+        <Grid x:Name="MapContainerGrid"
+              Grid.Row="0"
+              Grid.Column="0">
             <GraphicsView x:Name="WorldMapGraphicsView"
                           HorizontalOptions="Fill"
                           VerticalOptions="Fill"
@@ -53,7 +23,7 @@
                 </GraphicsView.GestureRecognizers>
             </GraphicsView>
 
-            <!-- Floating Search Bar over the map -->
+            <!-- Floating Search Bar -->
             <Border Margin="14"
                     Padding="4"
                     VerticalOptions="Start"
@@ -66,9 +36,8 @@
                            TextChanged="OnSearchTextChanged" />
             </Border>
 
-            <!-- Selected Country Summary Card + Reset Zoom Button -->
-            <Border x:Name="SelectedCountryBanner"
-                    Margin="14"
+            <!-- Selected Country Summary + Reset View Button -->
+            <Border Margin="14"
                     Padding="12"
                     VerticalOptions="End"
                     HorizontalOptions="Fill"
@@ -97,8 +66,10 @@
             </Border>
         </Grid>
 
-        <!-- Country List Panel -->
+        <!-- Country List Side Panel -->
         <Border x:Name="SidePanel"
+                Grid.Row="0"
+                Grid.Column="1"
                 Padding="10"
                 BackgroundColor="{AppThemeBinding Light=#F8F9FA, Dark=#121212}">
             <Grid RowDefinitions="Auto,*">
@@ -136,5 +107,6 @@
                 </CollectionView>
             </Grid>
         </Border>
+
     </Grid>
 </ContentPage>

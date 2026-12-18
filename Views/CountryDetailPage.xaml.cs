@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿namespace AtlasFlow.Views;
 
-namespace AtlasFlow.Views
+// Detail page for displaying information about a selected country
+public partial class CountryDetailPage : ContentPage
 {
-    internal class CountryDetailPage
+    public CountryDetailPage()
     {
+        InitializeComponent();
     }
 }
